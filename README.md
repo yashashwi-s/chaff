@@ -70,7 +70,7 @@ if you want to make it smarter instead.
 Not yet published to npm — clone and link it locally for now:
 
 ```
-git clone https://github.com/YOUR_USERNAME/chaff.git
+git clone https://github.com/yashashwi-s/chaff.git
 cd chaff
 npm link
 ```

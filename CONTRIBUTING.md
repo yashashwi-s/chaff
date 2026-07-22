@@ -6,7 +6,7 @@ here's how to help without it turning into a generic AI-review clone.
 ## Setup
 
 ```
-git clone https://github.com/YOUR_USERNAME/chaff.git
+git clone https://github.com/yashashwi-s/chaff.git
 cd chaff
 npm link      # puts `chaff` on your PATH pointing at this checkout
 npm test      # node --test, zero dependencies, no build step
