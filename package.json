@@ -1,0 +1,29 @@
+{
+  "name": "chaff",
+  "version": "0.1.0",
+  "description": "Catch AI slop before it lands in your git history. A fast, zero-dependency, local-first pre-commit gate for hallucinated imports, fake-done stubs, leaked secrets, and boilerplate dumps.",
+  "keywords": ["git", "pre-commit", "code-review", "ai", "hooks", "linter"],
+  "license": "MIT",
+  "bin": {
+    "chaff": "bin/chaff.js"
+  },
+  "main": "lib/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "lib",
+    ".chaff.json"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YOUR_USERNAME/chaff.git"
+  },
+  "author": "",
+  "dependencies": {}
+}
