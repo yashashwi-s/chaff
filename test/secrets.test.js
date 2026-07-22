@@ -9,13 +9,13 @@ function files(path, lines) {
 }
 
 test('flags an AWS access key', () => {
-  const findings = secrets.run(files('config.py', ['AWS_KEY = "AKIAABCDEFGHIJKLMNOP"']));
+  const findings = secrets.run(files('config.py', ['AWS_KEY = "AKIAABCDEFGHIJKLMNOP"'])); // chaff-ignore: fake test key
   assert.equal(findings.length, 1);
   assert.equal(findings[0].severity, 'block');
 });
 
 test('flags a hardcoded api key assignment', () => {
-  const findings = secrets.run(files('config.py', ['api_key = "sk-proj-abcdefghijklmnopqrstuvwx"']));
+  const findings = secrets.run(files('config.py', ['api_key = "sk-proj-abcdefghijklmnopqrstuvwx"'])); // chaff-ignore: fake test key
   assert.equal(findings.length >= 1, true);
 });
 
@@ -25,6 +25,6 @@ test('does not flag obvious placeholders', () => {
 });
 
 test('redacts the secret value in the reported snippet', () => {
-  const findings = secrets.run(files('config.py', ['api_key = "sk-proj-abcdefghijklmnopqrstuvwx"']));
+  const findings = secrets.run(files('config.py', ['api_key = "sk-proj-abcdefghijklmnopqrstuvwx"'])); // chaff-ignore: fake test key
   assert.equal(findings[0].snippet.includes('abcdefghijklmnopqrstuvwx'), false);
 });

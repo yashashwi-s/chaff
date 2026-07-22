@@ -16,12 +16,12 @@ test('flags a bare "pass" stub in Python', () => {
 });
 
 test('flags NotImplementedError', () => {
-  const findings = fakeDone.run(files('foo.py', ['def handle_payment():', '    raise NotImplementedError']));
+  const findings = fakeDone.run(files('foo.py', ['def handle_payment():', '    raise NotImplementedError'])); // chaff-ignore: test fixture, intentionally a stub marker
   assert.equal(findings.some((f) => f.message.includes('NotImplementedError')), true);
 });
 
 test('flags JS not-implemented throw', () => {
-  const findings = fakeDone.run(files('foo.js', ["function sync() {", "  throw new Error('not implemented');", "}"]));
+  const findings = fakeDone.run(files('foo.js', ["function sync() {", "  throw new Error('not implemented');", "}"])); // chaff-ignore: test fixture, intentionally a stub marker
   assert.equal(findings.length >= 1, true);
 });
 

@@ -40,7 +40,7 @@ test('clean staged change exits 0', () => {
 
 test('a committed secret trips the exit code and is reported', () => {
   const dir = makeRepo();
-  fs.writeFileSync(path.join(dir, 'config.py'), 'AWS_KEY = "AKIAABCDEFGHIJKLMNOP"\n');
+  fs.writeFileSync(path.join(dir, 'config.py'), 'AWS_KEY = "AKIAABCDEFGHIJKLMNOP"\n'); // chaff-ignore: fake test key
   execFileSync('git', ['add', '.'], { cwd: dir });
   const result = runCli(['check', '--no-color'], dir);
   assert.equal(result.code, 1);
@@ -64,7 +64,7 @@ test('init installs a pre-commit hook that blocks the same commit', () => {
   const hookPath = path.join(dir, '.git', 'hooks', 'pre-commit');
   assert.equal(fs.existsSync(hookPath), true);
 
-  fs.writeFileSync(path.join(dir, 'config.py'), 'AWS_KEY = "AKIAABCDEFGHIJKLMNOP"\n');
+  fs.writeFileSync(path.join(dir, 'config.py'), 'AWS_KEY = "AKIAABCDEFGHIJKLMNOP"\n'); // chaff-ignore: fake test key
   execFileSync('git', ['add', '.'], { cwd: dir });
 
   // Point PATH at bin/ so the hook's `command -v chaff` resolves without a
@@ -86,6 +86,23 @@ test('init installs a pre-commit hook that blocks the same commit', () => {
     threw = true;
   }
   assert.equal(threw, true, 'commit should have been blocked by the pre-commit hook');
+});
+
+test('--full scans the whole tracked codebase, not just uncommitted changes', () => {
+  const dir = makeRepo();
+  // Commit a stub *and* clean working tree — a plain `check`/`check --all`
+  // would see nothing, since nothing is staged or uncommitted.
+  fs.writeFileSync(path.join(dir, 'handler.py'), 'def handle_refund(order_id):\n    pass\n');
+  execFileSync('git', ['add', '.'], { cwd: dir });
+  execFileSync('git', ['commit', '-q', '-m', 'add handler'], { cwd: dir });
+
+  const plain = runCli(['check', '--no-color'], dir);
+  assert.equal(plain.code, 0);
+  assert.match(plain.stdout, /clean/);
+
+  const full = runCli(['check', '--full', '--no-color'], dir);
+  assert.equal(full.code, 1);
+  assert.match(full.stdout, /fake-done/);
 });
 
 test('uninstall removes the hook', () => {

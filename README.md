@@ -65,6 +65,22 @@ This is a v1. If a check is noisy for your codebase, turn it off in
 `.chaff.json` rather than fighting it — see [Contributing](#contributing)
 if you want to make it smarter instead.
 
+Found one of these on the very first `--full` run against this repo's own
+source: the checks flagged their own pattern definitions and test
+fixtures (a line like `raise NotImplementedError` inside a test *about*
+detecting `raise NotImplementedError` trips the same regex). Fixed by
+restricting `fake-done` to source-file extensions and adding a suppression
+marker — see below.
+
+### Suppressing a specific line
+
+Add `chaff-ignore` anywhere on a line (in a comment is cleanest) and no
+check will flag it — same idea as `// eslint-disable-line`:
+
+```python
+AWS_KEY = "AKIA..."  # chaff-ignore: rotated, kept for a fixtures test
+```
+
 ## Install
 
 Not yet published to npm — clone and link it locally for now:
@@ -112,12 +128,20 @@ Drop a `.chaff.json` in your repo root to override defaults:
 ## Commands
 
 ```
-chaff check [--all] [--config <path>] [--json] [--no-color]
+chaff check [--all|--full] [--config <path>] [--json] [--no-color]
 chaff init                 install as this repo's pre-commit hook
 chaff uninstall            remove the chaff pre-commit hook
 chaff --version
 chaff --help
 ```
+
+`check` defaults to staged changes. `--all` checks uncommitted changes
+against HEAD. `--full` checks the entire tracked codebase as if every line
+were newly added — use this to try chaff against an existing project
+rather than waiting for a new commit (see `scripts/scan-repos.zsh` for
+running it across several repos at once). Expect `diff-density` warnings
+on most real codebases in `--full` mode; that check is tuned for
+incremental commits, not whole-repo scans.
 
 ## Roadmap
 
